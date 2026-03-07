@@ -1,0 +1,157 @@
+# ===========================================
+# Docker Compose Configuration
+# ===========================================
+# This file sets up MongoDB as a Docker container
+# Run with: docker-compose up -d
+
+version: '3.8'
+
+services:
+  # MongoDB Database Service
+  mongodb:
+    image: mongo:7.0
+    container_name: skin_analysis_mongo
+    restart: unless-stopped
+    
+    # Environment variables for MongoDB
+    environment:
+      # Set the database name
+      MONGO_INITDB_DATABASE: skin_analysis
+      
+      # MongoDB configuration options
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+      
+      # Enable authentication
+      MONGO_AUTH: auth
+    
+    # Port mapping (host:container)
+    # Using 27018 to avoid conflicts with local MongoDB on 27017
+    ports:
+      - "27018:27017"
+    
+    # Volume mounting for data persistence
+    volumes:
+      # Persist database data
+      - mongo_data:/data/db
+      
+      # Persist database configuration
+      - mongo_config:/data/configdb
+      
+      # Initialize with seed data (optional)
+      # - ./scripts/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    
+    # Health check to ensure MongoDB is ready
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    
+    # Resource limits (optional)
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 512M
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Backend API Service
+  backend:
+    build:
+      context: .
+      dockerfile: ./backend/Dockerfile
+    container_name: skin_analysis_backend
+    restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      - NODE_ENV=production
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app                     # Mount entire root directory
+      - /app/node_modules          # Except node_modules to use container's
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - default
+
+  # AI Service
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: skin_analysis_ai
+    restart: unless-stopped
+    environment:
+      - PYTHONPATH=/app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ai-service:/app
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+      - default
+
+# Named volumes for data persistence
+volumes:
+  # Database data volume
+  mongo_data:
+    driver: local
+  
+  # Database config volume
+  mongo_config:
+    driver: local
+
+# Network configuration
+networks:
+  default:
+    name: skin_analysis_network
+    driver: bridge
+
+# ===========================================
+# Usage Instructions:
+# ===========================================
+# 
+# Start MongoDB:
+#   docker-compose up -d
+#
+# View logs:
+#   docker-compose logs -f mongodb
+#
+# Stop MongoDB:
+#   docker-compose down
+#
+# Stop and remove data:
+#   docker-compose down -v
+#
+# Connect with MongoDB Compass:
+#   Connection String: mongodb://admin:admin123@localhost:27018
+#   Database: skin_analysis
+#
+# Connect with CLI:
+#   docker exec -it skin_analysis_mongo mongosh -u admin -p admin123
+#
+# ===========================================
+

@@ -1,0 +1,46 @@
+# ===========================================
+# Python AI Service Requirements
+# ===========================================
+# Install with: pip install -r requirements.txt
+# Note: Python 3.12 compatible versions
+
+# FastAPI - Web framework
+fastapi>=0.109.0
+
+# Uvicorn - ASGI server
+uvicorn>=0.27.0
+
+# TensorFlow - Deep Learning (CPU version for compatibility)
+tensorflow-cpu>=2.16.0
+
+# Pillow - Image processing
+Pillow>=10.2.0
+
+# NumPy - Numerical computing
+numpy>=1.26.0
+
+# Python-multipart - File uploads
+python-multipart>=0.0.9
+
+# Python-dotenv - Environment variables
+python-dotenv>=1.0.0
+
+# OpenCV (optional - for advanced image processing)
+opencv-python-headless>=4.9.0
+
+# H5py (for model files)
+h5py>=3.11.0
+
+# Requests (for testing)
+requests>=2.31.0
+
+# Additional tools for training and data processing
+scikit-learn>=1.3.2
+pandas>=2.2.1
+
+# ===========================================
+# Note: 
+# - TensorFlow 2.16+ supports Python 3.12
+# - For GPU support, install tensorflow instead of tensorflow-cpu
+# ===========================================
+
