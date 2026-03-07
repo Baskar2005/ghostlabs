@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">INYN Skin Care</string>
+    <string name="header_title">Skin Analysis</string>
+    <string name="header_subtitle">AI-Powered Cosmetic Safety</string>
+    <string name="analyze_button">Analyze Skin</string>
+    <string name="take_photo">Take Photo</string>
+    <string name="choose_gallery">Gallery</string>
+    <string name="result_placeholder">Ready for Analysis</string>
+    <string name="safe_ingredients">Safe Recommendations</string>
+    <string name="hazardous_ingredients">Hazardous Detected</string>
+</resources>

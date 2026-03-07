@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Branding - Clinical & Trustworthy -->
+    <color name="primaryColor">#0D47A1</color> <!-- Deep Trust Blue -->
+    <color name="primaryLightColor">#5472D3</color>
+    <color name="primaryDarkColor">#002171</color>
+
+    <color name="secondaryColor">#26A69A</color> <!-- Medical Teal -->
+    <color name="secondaryLightColor">#64D8CB</color>
+    <color name="secondaryDarkColor">#00766C</color>
+
+    <!-- Surfaces -->
+    <color name="backgroundColor">#F8F9FA</color> <!-- Off-white/Surface -->
+    <color name="surfaceColor">#FFFFFF</color>
+    <color name="cardBackgroundColor">#FFFFFF</color>
+
+    <!-- Feedback & Accents -->
+    <color name="safe_green">#2E7D32</color>
+    <color name="safe_green_light">#E8F5E9</color>
+    <color name="hazard_red">#C62828</color>
+    <color name="hazard_red_light">#FFEBEE</color>
+
+    <!-- Text Colors -->
+    <color name="textPrimary">#212121</color>
+    <color name="textSecondary">#757575</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="divider">#BDBDBD</color>
+</resources>
